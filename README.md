@@ -77,12 +77,12 @@ project-root/
 
 ## ✨ Key Features
 
-| Feature                  | Description |
-
+| Feature | Description |
+|---|---|
 | **Multimodal Ingestion** | Upload videos, audio, PDFs, or raw text |
 | **Video Transcription** | Whisper ASR with FFmpeg audio extraction |
 | **Concept Extraction** | KeyBERT + spaCy with definition pattern matching |
-| **Bloom's Taxonomy** | Auto-classifies concepts into remember/understand/apply/analyze |
+| **Bloom's Taxonomy** | Auto-classifies concepts into remember / understand / apply / analyze |
 | **Vector Search** | ChromaDB with cosine similarity for RAG |
 | **Quiz Generation** | MCQ, True/False, Fill-in-the-blank via Groq LLaMA 3.3 |
 | **Socratic Tutoring** | 3-level hint system when a student answers incorrectly |
@@ -287,22 +287,22 @@ curl -X POST http://localhost:8000/api/learner/update \
   }'
 ```
 
----
-
 ## 🧰 Tech Stack
 
-| Component          |   Technology                              |
+| Layer | Technology |
+|---|---|
+| **Web Framework** | FastAPI + Uvicorn |
+| **LLM Backend** | Groq API (LLaMA 3.3 70B) |
+| **Speech-to-Text** | OpenAI Whisper |
+| **Embeddings** | SentenceTransformers (`all-MiniLM-L6-v2`) |
+| **Vector Database** | ChromaDB |
+| **PDF Extraction** | PyMuPDF (fitz) |
+| **Keyword Extraction** | KeyBERT |
+| **NLP** | spaCy (`en_core_web_sm`) |
+| **Video Processing** | FFmpeg (via ffmpeg-python) |
+| **Logging** | Loguru |
 
-| Web Framework      | FastAPI + Uvicorn                         |
-| LLM Backend        | Groq API (LLaMA 3.3 70B)                  |
-| Speech-to-Text     | OpenAI Whisper                            |
-| Embeddings         | SentenceTransformers (`all-MiniLM-L6-v2`) |
-| Vector Database    | ChromaDB                                  |
-| Keyword Extraction | KeyBERT                                   |
-| NLP                | spaCy (`en_core_web_sm`)                  |
-| PDF Processing     | PyMuPDF                                   |
-| Video Processing   | FFmpeg (via ffmpeg-python)                |
-| Logging            | Loguru                                    |
+
 
 
 
