@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noesis — Learn Deeply</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Mono:wght@300;400;500&family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#f4f2ee; --bg2:#edeae4; --dark:#0f0e0c; --dark2:#1a1917; --dark3:#2e2c28;
+  --accent:#4f46e5; --green:#059669; --red:#dc2626; --amber:#d97706;
+  --text:#1a1917; --text2:#6b6860; --text3:#9b9890; --border:#ddd9d0;
+  --radius:10px; --radius2:16px;
+}
+html { scroll-behavior:smooth; }
+body { font-family:'Epilogue',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* NAV */
+nav { display:flex; align-items:center; justify-content:space-between; padding:18px 48px; background:var(--bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+.nav-logo { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.nav-logo-mark { width:36px; height:36px; background:var(--dark); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-family:'Fraunces',serif; font-size:18px; font-weight:700; }
+.nav-logo-name { font-family:'Fraunces',serif; font-size:20px; font-weight:700; color:var(--dark); }
+.nav-links { display:flex; gap:6px; align-items:center; }
+.nav-link { padding:8px 18px; border-radius:8px; border:none; background:transparent; color:var(--text2); font-family:'Epilogue',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all 0.2s; }
+.nav-link:hover { color:var(--text); background:var(--bg2); }
+.nav-cta { padding:9px 22px; background:var(--dark); color:white; border:none; border-radius:8px; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.nav-cta:hover { background:var(--accent); transform:translateY(-1px); }
+
+/* HERO */
+.hero { max-width:860px; margin:0 auto; padding:110px 24px 80px; text-align:center; }
+.hero-eyebrow { display:inline-block; background:rgba(79,70,229,0.08); border:1px solid rgba(79,70,229,0.2); color:var(--accent); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:6px 16px; border-radius:20px; margin-bottom:28px; }
+.hero-title { font-family:'Fraunces',serif; font-size:clamp(54px,8vw,84px); font-weight:900; line-height:1.04; color:var(--dark); margin-bottom:20px; }
+.hero-title em { font-style:italic; color:var(--accent); }
+.hero-sub { font-size:18px; color:var(--text2); line-height:1.65; max-width:500px; margin:0 auto 56px; }
+.hero-btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:48px; }
+.hero-btn-primary { padding:14px 36px; background:var(--dark); color:white; border:none; border-radius:10px; font-family:'Epilogue',sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.hero-btn-primary:hover { background:var(--accent); transform:translateY(-2px); box-shadow:0 8px 24px rgba(79,70,229,0.25); }
+.hero-btn-secondary { padding:14px 36px; background:transparent; color:var(--text); border:1px solid var(--border); border-radius:10px; font-family:'Epilogue',sans-serif; font-size:15px; font-weight:500; cursor:pointer; transition:all 0.2s; }
+.hero-btn-secondary:hover { border-color:var(--text); background:var(--bg2); }
+.hero-trust { font-size:13px; color:var(--text3); display:flex; align-items:center; gap:8px; justify-content:center; }
+.hero-trust-dot { width:4px; height:4px; border-radius:50%; background:var(--text3); }
+
+/* STEPS */
+.section { max-width:900px; margin:0 auto; padding:80px 24px; }
+.section-eyebrow { font-family:'DM Mono',monospace; font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:2px; margin-bottom:16px; }
+.section-title { font-family:'Fraunces',serif; font-size:40px; font-weight:700; color:var(--dark); margin-bottom:48px; }
+.steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.step-card { background:white; border:1px solid var(--border); border-radius:var(--radius2); padding:28px; transition:transform 0.2s,box-shadow 0.2s; }
+.step-card:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,0.06); }
+.step-num { font-family:'DM Mono',monospace; font-size:12px; color:var(--text3); margin-bottom:16px; }
+.step-icon { font-size:30px; margin-bottom:14px; }
+.step-title { font-family:'Fraunces',serif; font-size:18px; font-weight:700; margin-bottom:8px; }
+.step-desc { font-size:14px; color:var(--text2); line-height:1.65; }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:200; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.modal-overlay.open { display:flex; }
+.modal { background:white; border-radius:var(--radius2); padding:36px; max-width:680px; width:92%; max-height:88vh; overflow-y:auto; position:relative; animation:modalIn 0.22s ease; }
+@keyframes modalIn { from{opacity:0;transform:scale(0.96) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);} }
+.modal-close { position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:transparent; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text2); }
+.modal-close:hover { background:var(--bg2); }
+.modal-title { font-family:'Fraunces',serif; font-size:26px; font-weight:700; margin-bottom:8px; }
+.modal-sub { font-size:14px; color:var(--text2); margin-bottom:24px; line-height:1.65; }
+.bloom-list { display:flex; flex-direction:column; gap:10px; }
+.bloom-item { display:flex; align-items:flex-start; gap:14px; padding:16px; border-radius:var(--radius); border:1px solid var(--border); background:var(--bg); }
+.bloom-dot { width:10px; height:10px; border-radius:50%; margin-top:5px; flex-shrink:0; }
+.bloom-item-title { font-weight:600; font-size:15px; margin-bottom:4px; }
+.bloom-item-desc { font-size:13px; color:var(--text2); line-height:1.55; }
+.bloom-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.bloom-tag { padding:2px 8px; border-radius:4px; font-size:11px; font-family:'DM Mono',monospace; }
+
+/* APP NAV */
+.app-nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; background:var(--dark); border-bottom:1px solid #1a1917; }
+.app-nav-logo { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.app-nav-logo-mark { width:32px; height:32px; background:white; border-radius:7px; display:flex; align-items:center; justify-content:center; color:var(--dark); font-family:'Fraunces',serif; font-size:16px; font-weight:700; }
+.app-nav-name { font-family:'Fraunces',serif; font-size:18px; font-weight:700; color:white; }
+.app-nav-step { font-size:13px; color:#555; font-family:'DM Mono',monospace; }
+
+/* INGEST */
+#page-ingest { background:var(--dark); color:white; }
+.ingest-wrap { max-width:680px; margin:0 auto; padding:60px 24px 80px; }
+.ingest-title { font-family:'Fraunces',serif; font-size:38px; font-weight:700; margin-bottom:8px; color:white; }
+.ingest-sub { font-size:15px; color:#666; margin-bottom:36px; }
+.ingest-type-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:28px; }
+.ingest-type-btn { display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 10px; background:#1a1917; border:2px solid #2e2c28; border-radius:var(--radius2); cursor:pointer; transition:all 0.2s; color:#666; font-family:'Epilogue',sans-serif; font-size:13px; font-weight:500; }
+.ingest-type-btn:hover { border-color:#4a4845; color:white; }
+.ingest-type-btn.active { border-color:var(--accent); background:rgba(79,70,229,0.1); color:white; }
+.ingest-type-btn .icon { font-size:26px; }
+.ingest-panel { display:none; }
+.ingest-panel.active { display:block; animation:fadeUp 0.2s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);} }
+.ingest-textarea { width:100%; background:#1a1917; border:1px solid #2e2c28; border-radius:var(--radius2); padding:20px; color:white; font-family:'Epilogue',sans-serif; font-size:14px; resize:none; min-height:200px; outline:none; transition:border-color 0.2s; line-height:1.6; }
+.ingest-textarea:focus { border-color:var(--accent); }
+.ingest-textarea::placeholder { color:#3a3835; }
+.upload-zone { border:2px dashed #2e2c28; border-radius:var(--radius2); padding:64px 24px; text-align:center; cursor:pointer; transition:all 0.2s; position:relative; overflow:hidden; }
+.upload-zone:hover { border-color:var(--accent); background:rgba(79,70,229,0.04); }
+.upload-zone.has-file { border-color:var(--green); background:rgba(5,150,105,0.05); }
+.upload-zone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.uz-icon { font-size:42px; margin-bottom:14px; }
+.uz-title { font-size:17px; font-weight:600; color:white; margin-bottom:6px; }
+.uz-sub { font-size:13px; color:#555; }
+.uz-formats { display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.uz-fmt { background:#2a2825; padding:3px 10px; border-radius:4px; font-family:'DM Mono',monospace; font-size:11px; color:#666; }
+.ingest-options { margin-top:20px; margin-bottom:8px; }
+.field-label { font-family:'DM Mono',monospace; font-size:11px; color:#555; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+.field-hint { font-size:11px; color:#3a3835; margin-top:5px; }
+.ingest-input { width:100%; background:#1a1917; border:1px solid #2e2c28; border-radius:var(--radius); padding:12px 16px; color:white; font-family:'Epilogue',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s; }
+.ingest-input:focus { border-color:var(--accent); }
+.ingest-input::placeholder { color:#3a3835; }
+.status-bar { margin-top:16px; padding:14px 18px; background:#1a1917; border:1px solid #2e2c28; border-radius:var(--radius); font-size:13px; color:#666; font-family:'DM Mono',monospace; display:none; line-height:1.5; }
+.status-bar.show { display:block; }
+.status-bar.ok { border-color:rgba(5,150,105,0.4); color:#6ee7b7; background:rgba(5,150,105,0.05); }
+.status-bar.err { border-color:rgba(220,38,38,0.4); color:#fca5a5; background:rgba(220,38,38,0.05); }
+.page-footer { display:flex; gap:12px; justify-content:flex-end; margin-top:24px; }
+
+/* BUTTONS */
+.btn-ghost { padding:12px 24px; background:transparent; border:1px solid #2e2c28; border-radius:var(--radius); color:#666; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all 0.2s; }
+.btn-ghost:hover { border-color:#666; color:white; }
+.btn-primary { padding:12px 28px; background:var(--accent); border:none; border-radius:var(--radius); color:white; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary:hover { background:#4338ca; transform:translateY(-1px); }
+.btn-primary:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+
+/* SETTINGS */
+#page-settings { background:var(--dark); color:white; }
+.settings-wrap { max-width:620px; margin:0 auto; padding:60px 24px 80px; }
+.settings-title { font-family:'Fraunces',serif; font-size:38px; font-weight:700; margin-bottom:8px; }
+.settings-sub { font-size:15px; color:#666; margin-bottom:40px; }
+.section-lbl { font-family:'DM Mono',monospace; font-size:11px; color:#444; text-transform:uppercase; letter-spacing:2px; margin-bottom:14px; margin-top:30px; }
+.qtype-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.qtype-card { display:flex; align-items:center; gap:12px; padding:14px 18px; background:#1a1917; border:2px solid #2e2c28; border-radius:var(--radius); cursor:pointer; transition:all 0.2s; color:#888; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:500; }
+.qtype-card:hover { border-color:#4a4845; color:white; }
+.qtype-card.active { border-color:var(--accent); color:white; }
+.qtype-card input[type="radio"] { accent-color:var(--accent); }
+.bloom-sel-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.bloom-sel-card { display:flex; align-items:center; gap:12px; padding:14px 18px; background:#1a1917; border:2px solid #2e2c28; border-radius:var(--radius); cursor:pointer; transition:all 0.2s; color:#888; font-family:'Epilogue',sans-serif; font-size:14px; }
+.bloom-sel-card:hover { border-color:#4a4845; color:white; }
+.bloom-sel-card.active { border-color:var(--accent); color:white; }
+.bdot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.diff-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.diff-card { padding:12px; text-align:center; background:#1a1917; border:2px solid #2e2c28; border-radius:var(--radius); cursor:pointer; transition:all 0.2s; color:#666; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:500; }
+.diff-card:hover { border-color:#4a4845; color:white; }
+.diff-card.active { border-color:var(--accent); color:white; }
+.slider-wrap { margin-bottom:4px; }
+.slider-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.slider-lbl { font-size:14px; color:white; font-weight:500; }
+.slider-val { font-family:'DM Mono',monospace; font-size:14px; color:var(--accent); }
+input[type="range"] { width:100%; height:4px; border-radius:2px; background:#2e2c28; appearance:none; outline:none; cursor:pointer; }
+input[type="range"]::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:var(--accent); cursor:pointer; box-shadow:0 2px 8px rgba(79,70,229,0.4); }
+.settings-footer { display:flex; gap:12px; justify-content:flex-end; margin-top:40px; padding-top:28px; border-top:1px solid #1a1917; }
+
+/* QUIZ */
+#page-quiz { background:var(--dark); color:white; }
+.quiz-wrap { max-width:660px; margin:0 auto; padding:32px 24px 80px; }
+.quiz-topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.quiz-progress-txt { font-family:'DM Mono',monospace; font-size:13px; color:#555; }
+.score-row { display:flex; gap:8px; }
+.score-chip { display:flex; align-items:center; gap:6px; padding:5px 13px; border-radius:20px; font-family:'DM Mono',monospace; font-size:13px; }
+.score-chip.ok { background:rgba(5,150,105,0.12); border:1px solid rgba(5,150,105,0.25); color:#6ee7b7; }
+.score-chip.no { background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.25); color:#fca5a5; }
+.timer-wrap { display:flex; justify-content:center; margin-bottom:20px; position:relative; }
+.timer-svg { transform:rotate(-90deg); }
+.t-bg { fill:none; stroke:#1e1c18; stroke-width:5; }
+.t-ring { fill:none; stroke-width:5; stroke-linecap:round; transition:stroke-dashoffset 1s linear,stroke 0.5s; }
+.timer-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.timer-num { font-family:'DM Mono',monospace; font-size:30px; font-weight:500; color:white; display:block; line-height:1; }
+.timer-unit { font-size:10px; color:#444; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+.q-card { background:#141210; border:1px solid #222; border-radius:var(--radius2); padding:28px; margin-bottom:16px; }
+.q-meta { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+.q-chip { padding:4px 12px; border-radius:20px; font-family:'DM Mono',monospace; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+.q-chip-concept { background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.25); color:#c4b5fd; }
+.q-chip-bloom { background:rgba(79,70,229,0.12); border:1px solid rgba(79,70,229,0.25); color:#a5b4fc; }
+.q-text { font-family:'Fraunces',serif; font-size:21px; font-weight:700; line-height:1.45; color:white; margin-bottom:24px; }
+.opts { display:flex; flex-direction:column; gap:10px; }
+.opt { display:flex; align-items:center; gap:14px; padding:14px 18px; background:#1a1917; border:2px solid #252320; border-radius:var(--radius); cursor:pointer; transition:all 0.18s; text-align:left; width:100%; color:white; font-family:'Epilogue',sans-serif; font-size:14px; }
+.opt:hover:not(:disabled) { border-color:#4a4845; transform:translateX(3px); }
+.opt.sel { border-color:var(--accent); background:rgba(79,70,229,0.08); }
+.opt.right { border-color:var(--green); background:rgba(5,150,105,0.08); }
+.opt.wrong { border-color:var(--red); background:rgba(220,38,38,0.08); }
+.opt-key { width:30px; height:30px; border-radius:7px; background:#252320; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:13px; flex-shrink:0; }
+.fb-bar { display:none; padding:13px 18px; border-radius:var(--radius); font-size:14px; line-height:1.5; margin-top:16px; }
+.fb-bar.show { display:block; animation:fadeUp 0.2s ease; }
+.fb-bar.ok { background:rgba(5,150,105,0.08); border:1px solid rgba(5,150,105,0.25); color:#6ee7b7; }
+.fb-bar.no { background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.25); color:#fca5a5; }
+.btn-submit { width:100%; margin-top:18px; padding:14px; background:#1e1c18; border:1px solid #2e2c28; border-radius:var(--radius); color:#444; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:600; letter-spacing:1px; text-transform:uppercase; cursor:not-allowed; transition:all 0.2s; }
+.btn-submit.on { background:var(--accent); border-color:var(--accent); color:white; cursor:pointer; }
+.btn-submit.on:hover { background:#4338ca; }
+.btn-next { width:100%; margin-top:10px; padding:14px; background:#1a1917; border:1px solid #2e2c28; border-radius:var(--radius); color:white; font-family:'Epilogue',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; display:none; }
+.btn-next.show { display:block; }
+.btn-next:hover { border-color:var(--accent); color:var(--accent); }
+
+/* SOCRATIC */
+.socratic-card { background:#141210; border:1px solid rgba(79,70,229,0.3); border-radius:var(--radius2); padding:24px; margin-top:14px; display:none; }
+.socratic-card.show { display:block; animation:fadeUp 0.3s ease; }
+.socratic-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.socratic-lbl { font-family:'DM Mono',monospace; font-size:11px; color:#7c6aff; text-transform:uppercase; letter-spacing:2px; }
+.hint-steps { display:flex; gap:8px; }
+.hs { width:28px; height:28px; border-radius:50%; border:2px solid #2e2c28; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:12px; color:#444; transition:all 0.3s; }
+.hs.cur { border-color:var(--accent); background:var(--accent); color:white; }
+.hs.done { border-color:var(--green); background:rgba(5,150,105,0.15); color:#6ee7b7; }
+.concept-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.25); border-radius:20px; font-size:12px; color:#fca5a5; font-weight:500; margin-bottom:14px; }
+.concept-pill::before { content:'●'; font-size:8px; }
+.socratic-q-num { font-family:'DM Mono',monospace; font-size:10px; color:#444; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+.socratic-q { font-family:'Fraunces',serif; font-style:italic; font-size:17px; color:white; line-height:1.55; padding:16px; background:#1a1917; border-radius:var(--radius); border-left:3px solid var(--accent); margin-bottom:16px; }
+.socratic-inp { width:100%; background:#1a1917; border:1px solid #2e2c28; border-radius:var(--radius); padding:13px 16px; color:white; font-family:'Epilogue',sans-serif; font-size:14px; resize:none; min-height:80px; outline:none; transition:border-color 0.2s; margin-bottom:12px; }
+.socratic-inp:focus { border-color:var(--accent); }
+.socratic-inp::placeholder { color:#3a3835; }
+.socratic-btns { display:flex; gap:10px; }
+.btn-hint { padding:10px 20px; background:transparent; border:1px solid #2e2c28; border-radius:var(--radius); color:#666; font-family:'Epilogue',sans-serif; font-size:13px; cursor:pointer; transition:all 0.2s; }
+.btn-hint:hover { border-color:var(--accent); color:var(--accent); }
+.btn-hint-sub { padding:10px 22px; background:var(--accent); border:none; border-radius:var(--radius); color:white; font-family:'Epilogue',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.btn-hint-sub:hover { background:#4338ca; }
+
+/* REMEDIATION */
+.rem-card { background:#141210; border:1px solid rgba(217,119,6,0.3); border-radius:var(--radius2); padding:24px; margin-top:14px; display:none; }
+.rem-card.show { display:block; animation:fadeUp 0.3s ease; }
+.rem-header { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+.rem-lbl { font-family:'DM Mono',monospace; font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:2px; }
+.rem-section { margin-bottom:16px; }
+.rem-sec-lbl { font-family:'DM Mono',monospace; font-size:10px; color:#444; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; }
+.rem-text { font-size:14px; color:#999; line-height:1.7; padding:13px 16px; background:#1a1917; border-radius:var(--radius); border-left:3px solid var(--amber); }
+.rem-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.rem-list li { display:flex; gap:10px; font-size:14px; color:#999; line-height:1.5; }
+.rem-list li::before { content:'→'; color:var(--amber); flex-shrink:0; }
+.rem-divider { height:1px; background:#222; margin:20px 0; }
+
+/* VIDEO REMEDIATION */
+.rem-video-wrap { margin-bottom:16px; }
+.rem-video-lbl { font-family:'DM Mono',monospace; font-size:10px; color:#444; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+.rem-video { width:100%; border-radius:var(--radius); border:1px solid #2e2c28; background:#000; max-height:320px; }
+.rem-video-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; background:rgba(217,119,6,0.12); border:1px solid rgba(217,119,6,0.3); border-radius:20px; font-size:11px; color:var(--amber); font-family:'DM Mono',monospace; margin-bottom:10px; }
+
+/* RESULTS */
+#page-results { background:var(--dark); color:white; }
+.results-wrap { max-width:580px; margin:0 auto; padding:80px 24px; text-align:center; }
+.big-score { font-family:'Fraunces',serif; font-size:108px; font-weight:900; line-height:1; background:linear-gradient(135deg,#a5b4fc,#c4b5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:12px; }
+.verdict-txt { font-size:20px; color:#666; margin-bottom:44px; }
+.result-stats { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:44px; }
+.r-stat { background:#1a1917; border:1px solid #222; border-radius:var(--radius2); padding:22px 32px; text-align:center; }
+.r-stat .v { font-family:'DM Mono',monospace; font-size:36px; font-weight:500; margin-bottom:6px; }
+.r-stat .l { font-size:11px; color:#444; text-transform:uppercase; letter-spacing:1px; font-family:'DM Mono',monospace; }
+.result-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* PROGRESS */
+#page-progress { background:var(--dark); color:white; }
+.progress-wrap { max-width:680px; margin:0 auto; padding:60px 24px 80px; }
+.m-item { background:#1a1917; border:1px solid #222; border-radius:var(--radius); padding:16px; margin-bottom:10px; }
+.m-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.m-term { font-size:14px; font-weight:500; color:white; }
+.m-pct { font-family:'DM Mono',monospace; font-size:13px; }
+.m-bar-bg { background:#252320; height:5px; border-radius:3px; overflow:hidden; }
+.m-bar { height:100%; border-radius:3px; transition:width 0.8s ease; }
+.m-sub { font-size:11px; color:#444; margin-top:6px; font-family:'DM Mono',monospace; }
+
+/* SHARED */
+.spinner { width:17px; height:17px; border:2px solid rgba(255,255,255,0.2); border-top-color:white; border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block; }
+@keyframes spin { to{transform:rotate(360deg);} }
+.toast-wrap { position:fixed; top:20px; right:20px; z-index:999; display:flex; flex-direction:column; gap:8px; }
+.toast { padding:12px 18px; border-radius:var(--radius); font-size:13px; min-width:250px; animation:slideIn 0.25s ease; display:flex; align-items:center; gap:10px; font-family:'Epilogue',sans-serif; box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.toast.ok  { background:#052e1b; border:1px solid #065f46; color:#6ee7b7; }
+.toast.err { background:#2d0a0a; border:1px solid #7f1d1d; color:#fca5a5; }
+.toast.info{ background:#0d0e2a; border:1px solid #2e3a8a; color:#a5b4fc; }
+@keyframes slideIn { from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:translateX(0);} }
+@media(max-width:640px) {
+  nav { padding:14px 20px; } .nav-link { display:none; }
+  .steps-grid { grid-template-columns:1fr; }
+  .ingest-type-grid { grid-template-columns:repeat(2,1fr); }
+  .qtype-grid,.bloom-sel-grid { grid-template-columns:repeat(2,1fr); }
+  .hero-title { font-size:46px; } .big-score { font-size:72px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- BLOOM MODAL -->
+<div class="modal-overlay" id="bloomModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bloomModal')">×</button>
+    <div class="modal-title">Bloom's Taxonomy</div>
+    <div class="modal-sub">Bloom's Taxonomy (2001 revised) is a hierarchical framework for classifying educational learning objectives. Noesis generates questions at each level and uses your selection to target the right cognitive depth.</div>
+    <div class="bloom-list">
+      <div class="bloom-item"><div class="bloom-dot" style="background:#ef4444"></div><div><div class="bloom-item-title">Remember</div><div class="bloom-item-desc">Retrieve relevant knowledge from memory. The foundation — recalling facts, terms, and basic concepts.</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(239,68,68,0.1);color:#fca5a5;">Recall</span><span class="bloom-tag" style="background:rgba(239,68,68,0.1);color:#fca5a5;">List</span><span class="bloom-tag" style="background:rgba(239,68,68,0.1);color:#fca5a5;">Name</span></div></div></div>
+      <div class="bloom-item"><div class="bloom-dot" style="background:#f97316"></div><div><div class="bloom-item-title">Understand</div><div class="bloom-item-desc">Construct meaning from information. Can you explain it in your own words?</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(249,115,22,0.1);color:#fdba74;">Explain</span><span class="bloom-tag" style="background:rgba(249,115,22,0.1);color:#fdba74;">Summarize</span><span class="bloom-tag" style="background:rgba(249,115,22,0.1);color:#fdba74;">Classify</span></div></div></div>
+      <div class="bloom-item"><div class="bloom-dot" style="background:#eab308"></div><div><div class="bloom-item-title">Apply</div><div class="bloom-item-desc">Use knowledge in a new situation. Carry out calculations or apply a concept to a problem.</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(234,179,8,0.1);color:#fde047;">Solve</span><span class="bloom-tag" style="background:rgba(234,179,8,0.1);color:#fde047;">Demonstrate</span><span class="bloom-tag" style="background:rgba(234,179,8,0.1);color:#fde047;">Use</span></div></div></div>
+      <div class="bloom-item"><div class="bloom-dot" style="background:#22c55e"></div><div><div class="bloom-item-title">Analyze</div><div class="bloom-item-desc">Break material into parts and understand how they relate to each other and to the overall structure.</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(34,197,94,0.1);color:#86efac;">Compare</span><span class="bloom-tag" style="background:rgba(34,197,94,0.1);color:#86efac;">Differentiate</span><span class="bloom-tag" style="background:rgba(34,197,94,0.1);color:#86efac;">Examine</span></div></div></div>
+      <div class="bloom-item"><div class="bloom-dot" style="background:#3b82f6"></div><div><div class="bloom-item-title">Evaluate</div><div class="bloom-item-desc">Make judgments based on criteria. Defend a position or assess the quality of an argument.</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(59,130,246,0.1);color:#93c5fd;">Judge</span><span class="bloom-tag" style="background:rgba(59,130,246,0.1);color:#93c5fd;">Justify</span><span class="bloom-tag" style="background:rgba(59,130,246,0.1);color:#93c5fd;">Critique</span></div></div></div>
+      <div class="bloom-item"><div class="bloom-dot" style="background:#8b5cf6"></div><div><div class="bloom-item-title">Create</div><div class="bloom-item-desc">Put elements together to form a new whole. Design, build, produce and formulate original work.</div><div class="bloom-tags"><span class="bloom-tag" style="background:rgba(139,92,246,0.1);color:#c4b5fd;">Design</span><span class="bloom-tag" style="background:rgba(139,92,246,0.1);color:#c4b5fd;">Build</span><span class="bloom-tag" style="background:rgba(139,92,246,0.1);color:#c4b5fd;">Produce</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('aboutModal')">×</button>
+    <div class="modal-title">About Noesis</div>
+    <div class="modal-sub"><strong>Noesis</strong> is an adaptive learning tool built on the principle that understanding is built through struggle, not through being told answers.<br><br>When you get a question wrong, Noesis enters <em>Socratic mode</em> — asking you three increasingly guided questions to help you reason your way to the correct answer yourself.</div>
+    <div style="background:var(--bg2);border-radius:var(--radius2);padding:24px;">
+      <div style="font-weight:600;font-size:15px;margin-bottom:16px;">Built on solid research</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div><span style="font-weight:600;">Bloom's Taxonomy</span> <span style="color:var(--text2);font-size:14px;">— Cognitive learning objective classification</span></div>
+        <div><span style="font-weight:600;">Bayesian Knowledge Tracing</span> <span style="color:var(--text2);font-size:14px;">— Probabilistic model of student knowledge</span></div>
+        <div><span style="font-weight:600;">Socratic Method</span> <span style="color:var(--text2);font-size:14px;">— Guided questioning over direct instruction</span></div>
+        <div><span style="font-weight:600;">RAG Architecture</span> <span style="color:var(--text2);font-size:14px;">— Questions grounded in your actual content</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 1: LANDING -->
+<div class="page active" id="page-landing">
+  <nav>
+    <div class="nav-logo" onclick="goTo('page-landing')">
+      <div class="nav-logo-mark">N</div>
+      <div class="nav-logo-name">Noesis</div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How it works</button>
+      <button class="nav-link" onclick="openModal('bloomModal')">Bloom's Framework</button>
+      <button class="nav-link" onclick="openModal('aboutModal')">About</button>
+      <button class="nav-cta" onclick="goTo('page-ingest')">Get Started →</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-eyebrow">Adaptive · Socratic · Evidence-Based</div>
+    <h1 class="hero-title">Learn anything<br><em>deeply.</em></h1>
+    <p class="hero-sub">Upload your study material. Get an adaptive quiz. Get it wrong — get guided, never told.</p>
+    <div class="hero-btn-row">
+      <button class="hero-btn-primary" onclick="goTo('page-ingest')">Start Learning →</button>
+      <button class="hero-btn-secondary" onclick="openModal('aboutModal')">How it works</button>
+    </div>
+    <div class="hero-trust">
+      <span>No account needed</span>
+      <span class="hero-trust-dot"></span>
+      <span>Supports PDF, video, audio &amp; text</span>
+      <span class="hero-trust-dot"></span>
+      <span>Powered by RAG + BKT</span>
+    </div>
+  </div>
+  <div class="section" id="how-it-works">
+    <div class="section-eyebrow">How it works</div>
+    <div class="section-title">Three steps to deep learning</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📁</div>
+        <div class="step-title">Upload content</div>
+        <div class="step-desc">Paste text, drop a PDF, or upload a lecture video or audio. Key concepts are extracted automatically using KeyBERT and NLP.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">✏️</div>
+        <div class="step-title">Take an adaptive quiz</div>
+        <div class="step-desc">Questions are generated at your chosen Bloom's Taxonomy level, grounded in your actual content via RAG with Groq LLM.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">💭</div>
+        <div class="step-title">Get guided, not told</div>
+        <div class="step-desc">Wrong answer? Socratic mode kicks in — three guided questions help you reason to the answer. Mastery tracked with BKT.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 2: INGEST -->
+<div class="page" id="page-ingest">
+  <div class="app-nav">
+    <div class="app-nav-logo" onclick="goTo('page-landing')">
+      <div class="app-nav-logo-mark">N</div>
+      <div class="app-nav-name">Noesis</div>
+    </div>
+    <span class="app-nav-step">Step 1 of 3 — Add Content</span>
+  </div>
+  <div class="ingest-wrap">
+    <div class="ingest-title">Add your content</div>
+    <div class="ingest-sub">Choose how you want to bring in your study material</div>
+    <div class="ingest-type-grid">
+      <button class="ingest-type-btn active" id="itype-text"  onclick="setIngestType('text')"><span class="icon">📝</span>Text</button>
+      <button class="ingest-type-btn"        id="itype-pdf"   onclick="setIngestType('pdf')"><span class="icon">📄</span>PDF</button>
+      <button class="ingest-type-btn"        id="itype-audio" onclick="setIngestType('audio')"><span class="icon">🎵</span>Audio</button>
+      <button class="ingest-type-btn"        id="itype-video" onclick="setIngestType('video')"><span class="icon">🎥</span>Video</button>
+    </div>
+
+    <div class="ingest-panel active" id="ipanel-text">
+      <textarea class="ingest-textarea" id="ingestText"
+        placeholder="Paste your lecture notes, textbook chapter, or any study material here...&#10;&#10;The more content you provide, the better the questions will be." rows="8"></textarea>
+    </div>
+    <div class="ingest-panel" id="ipanel-pdf">
+      <div class="upload-zone" id="uz-pdf">
+        <input type="file" accept=".pdf" onchange="handleFile(this,'pdf')">
+        <div class="uz-icon">📄</div>
+        <div class="uz-title" id="uztitle-pdf">Drop your PDF here</div>
+        <div class="uz-sub"   id="uzsub-pdf">or click to browse</div>
+        <div class="uz-formats"><span class="uz-fmt">PDF</span></div>
+      </div>
+    </div>
+    <div class="ingest-panel" id="ipanel-audio">
+      <div class="upload-zone" id="uz-audio">
+        <input type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,.aac" onchange="handleFile(this,'audio')">
+        <div class="uz-icon">🎵</div>
+        <div class="uz-title" id="uztitle-audio">Drop your audio file here</div>
+        <div class="uz-sub"   id="uzsub-audio">Transcribed automatically using Whisper AI</div>
+        <div class="uz-formats"><span class="uz-fmt">MP3</span><span class="uz-fmt">WAV</span><span class="uz-fmt">M4A</span><span class="uz-fmt">FLAC</span></div>
+      </div>
+    </div>
+    <div class="ingest-panel" id="ipanel-video">
+      <div class="upload-zone" id="uz-video">
+        <input type="file" accept=".mp4,.avi,.mov,.mkv,.webm" onchange="handleFile(this,'video')">
+        <div class="uz-icon">🎥</div>
+        <div class="uz-title" id="uztitle-video">Drop your video file here</div>
+        <div class="uz-sub"   id="uzsub-video">Audio extracted and transcribed automatically</div>
+        <div class="uz-formats"><span class="uz-fmt">MP4</span><span class="uz-fmt">AVI</span><span class="uz-fmt">MOV</span><span class="uz-fmt">MKV</span></div>
+      </div>
+    </div>
+
+    <!-- Source name only — concepts to extract removed (pipeline extracts all automatically) -->
+    <div class="ingest-options">
+      <div>
+        <label class="field-label">Source Name</label>
+        <input class="ingest-input" id="ingestSource" placeholder="e.g. Physics Chapter 3">
+        <div class="field-hint">Label for this material in the knowledge base</div>
+      </div>
+    </div>
+
+    <div class="status-bar" id="ingestStatus"></div>
+    <div class="page-footer">
+      <button class="btn-ghost"    onclick="goTo('page-landing')">← Back</button>
+      <button class="btn-primary"  id="processBtn" onclick="processContent()">⚡ Process &amp; Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 3: SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="app-nav">
+    <div class="app-nav-logo" onclick="goTo('page-landing')">
+      <div class="app-nav-logo-mark">N</div>
+      <div class="app-nav-name">Noesis</div>
+    </div>
+    <span class="app-nav-step">Step 2 of 3 — Configure Quiz</span>
+  </div>
+  <div class="settings-wrap">
+    <div class="settings-title">Configure your quiz</div>
+    <div class="settings-sub">Tailor the assessment to your learning goals</div>
+
+    <div class="section-lbl">Question Type</div>
+    <div class="qtype-grid">
+      <label class="qtype-card active" id="qt-mcq"><input type="radio" name="qtype" value="mcq" checked onchange="pickQType(this)"> ● MCQ</label>
+      <label class="qtype-card" id="qt-true_false"><input type="radio" name="qtype" value="true_false" onchange="pickQType(this)"> ◎ True / False</label>
+      <label class="qtype-card" id="qt-fill_blank"><input type="radio" name="qtype" value="fill_blank" onchange="pickQType(this)"> _ Fill in the Blank</label>
+      <label class="qtype-card" id="qt-mixed"><input type="radio" name="qtype" value="mixed" onchange="pickQType(this)"> ⊕ Mixed</label>
+    </div>
+
+    <div class="section-lbl">Bloom's Taxonomy Level <span style="color:#444;font-size:10px;letter-spacing:0;text-transform:none;font-family:'Epilogue',sans-serif;">(select one or more)</span></div>
+    <div class="bloom-sel-grid">
+      <div class="bloom-sel-card"        id="bl-remember"  onclick="toggleBloom('remember')"><div class="bdot" style="background:#ef4444"></div>Remember</div>
+      <div class="bloom-sel-card active" id="bl-understand" onclick="toggleBloom('understand')"><div class="bdot" style="background:#f97316"></div>Understand</div>
+      <div class="bloom-sel-card"        id="bl-apply"     onclick="toggleBloom('apply')"><div class="bdot" style="background:#eab308"></div>Apply</div>
+      <div class="bloom-sel-card"        id="bl-analyze"   onclick="toggleBloom('analyze')"><div class="bdot" style="background:#22c55e"></div>Analyze</div>
+      <div class="bloom-sel-card"        id="bl-evaluate"  onclick="toggleBloom('evaluate')"><div class="bdot" style="background:#3b82f6"></div>Evaluate</div>
+      <div class="bloom-sel-card"        id="bl-create"    onclick="toggleBloom('create')"><div class="bdot" style="background:#8b5cf6"></div>Create</div>
+    </div>
+
+    <div class="section-lbl">Number of Questions</div>
+    <div class="slider-wrap">
+      <div class="slider-header"><span class="slider-lbl">Questions</span><span class="slider-val" id="numQVal">5 EXACTLY</span></div>
+      <input type="range" min="3" max="15" value="5" id="sliderNumQ" oninput="document.getElementById('numQVal').textContent=this.value+' EXACTLY'">
+    </div>
+
+    <div class="section-lbl" style="margin-top:24px;">Time per Question</div>
+    <div class="slider-wrap">
+      <div class="slider-header"><span class="slider-lbl">Seconds</span><span class="slider-val" id="timeQVal">60s</span></div>
+      <input type="range" min="0" max="120" step="15" value="60" id="sliderTimeQ" oninput="document.getElementById('timeQVal').textContent=this.value==0?'No limit':this.value+'s'">
+    </div>
+
+    <div class="section-lbl">Difficulty</div>
+    <div class="diff-grid">
+      <div class="diff-card"        id="d-easy"   onclick="pickDiff('easy')">● Beginner</div>
+      <div class="diff-card active" id="d-medium" onclick="pickDiff('medium')">● Intermediate</div>
+      <div class="diff-card"        id="d-hard"   onclick="pickDiff('hard')">● Advanced</div>
+    </div>
+
+    <div class="section-lbl">Learner ID</div>
+    <input class="ingest-input" id="learnerId" value="student_001" placeholder="Your learner ID">
+
+    <div class="settings-footer">
+      <button class="btn-ghost"   onclick="goTo('page-ingest')">← Back</button>
+      <button class="btn-primary" id="startBtn" onclick="startQuiz()">🚀 Start Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 4: QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="app-nav">
+    <div class="app-nav-logo">
+      <div class="app-nav-logo-mark">N</div>
+      <div class="app-nav-name">Noesis</div>
+    </div>
+    <span class="app-nav-step" id="quizStepLabel">Quiz · 1/5</span>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-topbar">
+      <div class="quiz-progress-txt" id="quizProgressTxt">Quiz · 1/5</div>
+      <div class="score-row">
+        <div class="score-chip ok">✓ <span id="sc-ok">0</span></div>
+        <div class="score-chip no">✗ <span id="sc-no">0</span></div>
+      </div>
+    </div>
+
+    <div class="timer-wrap" id="timerWrap">
+      <svg class="timer-svg" width="92" height="92" viewBox="0 0 92 92">
+        <circle class="t-bg"   cx="46" cy="46" r="38"/>
+        <circle class="t-ring" cx="46" cy="46" r="38" id="tRing"
+          stroke="#6ee7b7" stroke-dasharray="238.76" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-center">
+        <span class="timer-num" id="timerNum">60</span>
+        <span class="timer-unit">sec</span>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-chip q-chip-concept" id="qChipConcept">—</span>
+        <span class="q-chip q-chip-bloom"   id="qChipBloom">—</span>
+      </div>
+      <div class="q-text" id="qText">Loading...</div>
+      <div class="opts"   id="optsList"></div>
+      <div class="fb-bar" id="fbBar"></div>
+      <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()">SUBMIT ANSWER</button>
+      <button class="btn-next"   id="btnNext"   onclick="nextQuestion()">NEXT QUESTION →</button>
+    </div>
+
+    <div class="socratic-card" id="socrCard">
+      <div class="socratic-top">
+        <div class="socratic-lbl">Socratic Mode</div>
+        <div class="hint-steps">
+          <div class="hs" id="hs1">1</div>
+          <div class="hs" id="hs2">2</div>
+          <div class="hs" id="hs3">3</div>
+        </div>
+      </div>
+      <div class="concept-pill" id="socrConceptPill">—</div>
+      <div class="socratic-q-num" id="socrQNum">SOCRATIC QUESTION 1 OF 3</div>
+      <div class="socratic-q"    id="socrQText">"..."</div>
+      <textarea class="socratic-inp" id="socrInput" placeholder="Type your reasoning here..."></textarea>
+      <div class="socratic-btns">
+        <button class="btn-hint"    onclick="fetchHint('')">Skip →</button>
+        <button class="btn-hint-sub" onclick="fetchHint(document.getElementById('socrInput').value)">Submit Answer</button>
+      </div>
+    </div>
+
+    <div class="rem-card" id="remCard">
+      <div class="rem-header">
+        <span style="font-size:22px">📚</span>
+        <div class="rem-lbl">Concept Review</div>
+      </div>
+      <div id="remContent"></div>
+      <div class="rem-divider"></div>
+      <div class="rem-sec-lbl">Follow-up Question</div>
+      <div class="rem-text" style="border-color:var(--accent);margin-bottom:14px;" id="followupQ">—</div>
+      <textarea class="socratic-inp" id="followupInput" placeholder="Your answer..."></textarea>
+      <button class="btn-primary" style="width:100%;" onclick="submitFollowup()">Submit Answer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 5: RESULTS -->
+<div class="page" id="page-results">
+  <div class="app-nav">
+    <div class="app-nav-logo" onclick="goTo('page-landing')">
+      <div class="app-nav-logo-mark">N</div>
+      <div class="app-nav-name">Noesis</div>
+    </div>
+  </div>
+  <div class="results-wrap">
+    <div class="big-score" id="bigScore">0%</div>
+    <div class="verdict-txt" id="verdictTxt">Quiz Complete</div>
+    <div class="result-stats">
+      <div class="r-stat"><div class="v" style="color:#6ee7b7" id="rc-ok">0</div><div class="l">Correct</div></div>
+      <div class="r-stat"><div class="v" style="color:#fca5a5" id="rc-no">0</div><div class="l">Incorrect</div></div>
+      <div class="r-stat"><div class="v" id="rc-tot">0</div><div class="l">Total</div></div>
+    </div>
+    <div class="result-btns">
+      <button class="btn-primary" onclick="goTo('page-settings')">🔄 New Quiz</button>
+      <button class="btn-ghost"   onclick="showProgress()">📊 View Progress</button>
+      <button class="btn-ghost"   onclick="goTo('page-landing')">← Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 6: PROGRESS -->
+<div class="page" id="page-progress">
+  <div class="app-nav">
+    <div class="app-nav-logo" onclick="goTo('page-landing')">
+      <div class="app-nav-logo-mark">N</div>
+      <div class="app-nav-name">Noesis</div>
+    </div>
+    <button class="btn-primary" onclick="goTo('page-settings')">New Quiz</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="settings-title">Your Progress</div>
+    <div class="settings-sub" style="margin-bottom:36px;color:#555;">Concept mastery tracked via Bayesian Knowledge Tracing</div>
+    <div id="progressContent">
+      <div style="text-align:center;padding:60px;color:#444;">
+        <div style="font-size:40px;margin-bottom:12px;">📊</div>
+        <div>Complete a quiz to see your progress here</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:28px;">
+      <button class="btn-primary" onclick="goTo('page-settings')">🚀 Start New Quiz</button>
+      <button class="btn-ghost"   onclick="goTo('page-landing')">← Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:8000/api';
+const S = {
+  ingestType:'text', selectedFile:null,
+  learnerId:'student_001', bloomLevels:['understand'], difficulty:'medium',
+  questionType:'mcq', numQ:5, timePerQ:60,
+  questions:[], qIdx:0, cOk:0, cNo:0, results:[],
+  timer:null, timeLeft:60, totalTime:60,
+  socrId:null, remId:null, hintLvl:0, curQ:null, curAns:'',
+  sourceLabel:'',
+  socrQCount:0,
+  uploadedFilename:'',   // stores filename returned from upload for video remediation
+};
+
+// ── NAV ───────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── MODALS ────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target===m) m.classList.remove('open'); });
+});
+
+// ── TOAST ─────────────────────────────────────
+function toast(msg, type='info') {
+  const icons={ok:'✓',err:'✗',info:'i'};
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.innerHTML=`<span>${icons[type]||'i'}</span><span>${msg}</span>`;
+  document.getElementById('toastWrap').appendChild(el);
+  setTimeout(()=>el.remove(),4000);
+}
+
+// ── INGEST ────────────────────────────────────
+function setIngestType(type) {
+  S.ingestType=type;
+  document.querySelectorAll('.ingest-type-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('itype-'+type).classList.add('active');
+  document.querySelectorAll('.ingest-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('ipanel-'+type).classList.add('active');
+}
+
+function handleFile(input, type) {
+  const file=input.files[0];
+  if (!file) return;
+  S.selectedFile=file;
+  document.getElementById('uztitle-'+type).textContent='✓ '+file.name;
+  document.getElementById('uzsub-'+type).textContent=(file.size/1024).toFixed(1)+' KB — ready to process';
+  document.getElementById('uz-'+type).classList.add('has-file');
+  toast('Selected: '+file.name,'ok');
+}
+
+async function processContent() {
+  const source = document.getElementById('ingestSource').value.trim() || 'Study Material';
+  const statusEl = document.getElementById('ingestStatus');
+  const btn      = document.getElementById('processBtn');
+
+  statusEl.className='status-bar show';
+  statusEl.textContent='⏳ Processing content and extracting concepts...';
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Processing...';
+
+  try {
+    let res, data;
+    if (S.ingestType==='text') {
+      const text=document.getElementById('ingestText').value.trim();
+      if (!text) { statusEl.className='status-bar show err'; statusEl.textContent='✗ Please paste some text first.'; return; }
+      const fd=new FormData();
+      fd.append('text', text);
+      fd.append('source_name', source);
+      fd.append('index_content','true');
+      res=await fetch(`${API}/ingest/text`,{method:'POST',body:fd});
+    } else {
+      if (!S.selectedFile) { statusEl.className='status-bar show err'; statusEl.textContent='✗ Please select a file first.'; return; }
+      const fd=new FormData();
+      fd.append('file', S.selectedFile);
+      fd.append('source_name', source);
+      fd.append('index_content','true');
+      res=await fetch(`${API}/ingest/upload`,{method:'POST',body:fd});
+    }
+
+    data=await res.json();
+    if (!res.ok) {
+      statusEl.className='status-bar show err';
+      statusEl.textContent='✗ '+(data.detail||'Processing failed. Is the server running?');
+      return;
+    }
+
+    const stored = data.knowledge_base?.concepts_stored ?? 0;
+    const words  = data.word_count ?? 0;
+    statusEl.className='status-bar show ok';
+    statusEl.textContent=`✓ Done! Extracted ${stored} concepts from ${words} words. Moving to quiz settings...`;
+    toast(stored+' concepts indexed','ok');
+
+    // Save source label and uploaded filename for video remediation
+    S.sourceLabel = source;
+    S.uploadedFilename = data.filename || '';
+
+    setTimeout(()=>goTo('page-settings'), 1400);
+
+  } catch(e) {
+    statusEl.className='status-bar show err';
+    statusEl.textContent='✗ Network error: '+e.message+'. Is uvicorn running on port 8000?';
+  } finally {
+    btn.disabled=false;
+    btn.innerHTML='⚡ Process &amp; Continue';
+  }
+}
+
+// ── SETTINGS ──────────────────────────────────
+function pickQType(input) {
+  document.querySelectorAll('.qtype-card').forEach(c=>c.classList.remove('active'));
+  input.closest('.qtype-card').classList.add('active');
+  S.questionType=input.value;
+}
+function toggleBloom(level) {
+  const idx = S.bloomLevels.indexOf(level);
+  if (idx === -1) {
+    S.bloomLevels.push(level);
+    document.getElementById('bl-'+level).classList.add('active');
+  } else {
+    if (S.bloomLevels.length === 1) { toast('Select at least one Bloom level','err'); return; }
+    S.bloomLevels.splice(idx,1);
+    document.getElementById('bl-'+level).classList.remove('active');
+  }
+}
+function pickDiff(d) {
+  document.querySelectorAll('.diff-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('d-'+d).classList.add('active');
+  S.difficulty=d;
+}
+
+async function startQuiz() {
+  S.numQ     = parseInt(document.getElementById('sliderNumQ').value);
+  S.timePerQ = parseInt(document.getElementById('sliderTimeQ').value);
+  S.learnerId= document.getElementById('learnerId').value.trim()||'student_001';
+  const mixed= S.questionType==='mixed';
+  const qtype= mixed?'mcq':S.questionType;
+
+  const btn=document.getElementById('startBtn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Generating...';
+
+  try {
+    const res=await fetch(`${API}/quiz/generate`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({num_questions:S.numQ,bloom_level:S.bloomLevels[Math.floor(Math.random()*S.bloomLevels.length)],difficulty:S.difficulty,question_type:qtype,mixed_bloom:mixed||S.bloomLevels.length>1,source_filter:S.sourceLabel||undefined})
+    });
+    const data=await res.json();
+    if (!res.ok) { toast(data.detail||'Generation failed — upload content first.','err'); return; }
+
+    S.questions=data.questions; S.qIdx=0; S.cOk=0; S.cNo=0; S.results=[];
+    goTo('page-quiz');
+    loadQuestion();
+    toast(data.total_questions+' questions ready','ok');
+  } catch(e) {
+    toast('Error: '+e.message,'err');
+  } finally {
+    btn.disabled=false; btn.innerHTML='🚀 Start Quiz';
+  }
+}
+
+// ── QUIZ ──────────────────────────────────────
+function loadQuestion() {
+  const q=S.questions[S.qIdx]; S.curQ=q; S.curAns=''; S.socrId=null; S.remId=null; S.hintLvl=0; S.socrQCount=0;
+  const idx=S.qIdx+1, total=S.questions.length, label=`Quiz · ${idx}/${total}`;
+  document.getElementById('quizStepLabel').textContent=label;
+  document.getElementById('quizProgressTxt').textContent=label;
+  document.getElementById('sc-ok').textContent=S.cOk;
+  document.getElementById('sc-no').textContent=S.cNo;
+  document.getElementById('qChipConcept').textContent=q.concept_term.toUpperCase();
+  document.getElementById('qChipBloom').textContent=cap(q.bloom_level);
+  document.getElementById('qText').textContent=q.question_text;
+  document.getElementById('optsList').innerHTML=
+    Object.entries(q.options).map(([k,v])=>
+      `<button class="opt" id="opt-${k}" onclick="pickOpt('${k}')"><span class="opt-key">${k}</span><span>${v}</span></button>`
+    ).join('');
+  document.getElementById('fbBar').className='fb-bar';
+  document.getElementById('fbBar').textContent='';
+  document.getElementById('socrCard').className='socratic-card';
+  document.getElementById('remCard').className='rem-card';
+  document.getElementById('btnSubmit').className='btn-submit';
+  document.getElementById('btnSubmit').style.display='block';
+  document.getElementById('btnNext').className='btn-next';
+  document.getElementById('socrInput').value='';
+  document.getElementById('followupInput').value='';
+  [1,2,3].forEach(i=>{ const el=document.getElementById('hs'+i); el.className='hs'; el.textContent=i; });
+  if (S.timePerQ>0) { document.getElementById('timerWrap').style.display='flex'; runTimer(); }
+  else { document.getElementById('timerWrap').style.display='none'; }
+}
+
+function pickOpt(key) {
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('opt-'+key)?.classList.add('sel');
+  S.curAns=key;
+  document.getElementById('btnSubmit').className='btn-submit on';
+}
+
+function runTimer() {
+  clearInterval(S.timer);
+  S.timeLeft=S.timePerQ; S.totalTime=S.timePerQ; drawTimer();
+  S.timer=setInterval(()=>{ S.timeLeft--; drawTimer(); if(S.timeLeft<=0){clearInterval(S.timer);submitAnswer();} },1000);
+}
+
+function drawTimer() {
+  const t=S.timeLeft, frac=t/S.totalTime, circ=2*Math.PI*38, off=circ*(1-frac);
+  const col=frac>0.5?'#6ee7b7':frac>0.25?'#fde047':'#fca5a5';
+  document.getElementById('timerNum').textContent=t;
+  const ring=document.getElementById('tRing');
+  ring.style.strokeDashoffset=off; ring.style.stroke=col;
+}
+
+async function submitAnswer() {
+  clearInterval(S.timer);
+  const q=S.curQ, ans=S.curAns||'X';
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.getElementById('btnSubmit').style.display='none';
+  try {
+    const res=await fetch(`${API}/quiz/evaluate`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question_id:q.question_id,question_text:q.question_text,question_type:q.question_type,options:q.options,correct_answer:q.correct_answer,student_answer:ans,explanation:q.explanation,concept_term:q.concept_term,bloom_level:q.bloom_level})
+    });
+    const data=await res.json(); const ev=data.evaluation;
+    S.results.push({q,ans,ev});
+    if(ev.is_correct) S.cOk++; else S.cNo++;
+
+    if(ev.is_correct) {
+      const cb=document.getElementById('opt-'+ans);
+      if(cb) cb.classList.add('right');
+      const fb=document.getElementById('fbBar');
+      fb.className='fb-bar show ok';
+      fb.textContent=ev.feedback||'✓ Correct!';
+      bktUpdate(q.concept_term,q.bloom_level,true,q.difficulty);
+      document.getElementById('btnNext').className='btn-next show';
+    } else {
+      const wb=S.curAns?document.getElementById('opt-'+S.curAns):null;
+      if(wb) wb.classList.add('wrong');
+      const fb=document.getElementById('fbBar');
+      fb.className='fb-bar show no';
+      fb.textContent='✗ Not quite. Think it through with the guided questions below.';
+      bktUpdate(q.concept_term,q.bloom_level,false,q.difficulty);
+      await startSocratic(q,ev);
+    }
+  } catch(e) {
+    toast('Evaluation error: '+e.message,'err');
+    document.getElementById('btnNext').className='btn-next show';
+  }
+}
+
+async function startSocratic(q, ev) {
+  S.socrQCount = 0;
+  try {
+    const res=await fetch(`${API}/quiz/socratic/start`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({original_question:q.question_text,correct_answer:(q.options[q.correct_answer]||'')+'. '+(q.explanation||''),student_answer:S.curAns?(q.options[S.curAns]||'No answer'):'No answer',concept_term:q.concept_term,bloom_level:q.bloom_level,context:''})
+    });
+    const data=await res.json();
+    S.socrId=data.session_id; S.socrQCount=1;
+    renderSocratic(data.first_hint.question, 1, q.concept_term);
+  } catch(e) { document.getElementById('btnNext').className='btn-next show'; }
+}
+
+function renderSocratic(question, level, concept) {
+  document.getElementById('socrCard').className='socratic-card show';
+  document.getElementById('socrConceptPill').textContent=concept;
+  document.getElementById('socrQNum').textContent=`GUIDED QUESTION ${level} OF 3`;
+  document.getElementById('socrQText').textContent=`"${question}"`;
+  document.getElementById('socrInput').value='';
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById('hs'+i);
+    if(i<level){el.className='hs done';el.textContent='✓';}
+    else if(i===level){el.className='hs cur';el.textContent=i;}
+    else{el.className='hs';el.textContent=i;}
+  });
+  const skipBtn = document.querySelector('.btn-hint');
+  if(skipBtn) skipBtn.style.display = level >= 3 ? 'none' : '';
+}
+
+async function fetchHint(response) {
+  if(!S.socrId) return;
+  const answer = response || document.getElementById('socrInput').value.trim();
+  try {
+    const res=await fetch(`${API}/quiz/socratic/hint`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({session_id:S.socrId, student_response:answer})
+    });
+    const data=await res.json();
+    const hint=data.hint;
+
+    if(hint.understanding_improved) {
+      toast('Great reasoning — you got there! 🎉','ok');
+      const cb=document.getElementById('opt-'+S.curQ.correct_answer);
+      if(cb) cb.classList.add('right');
+      document.getElementById('socrCard').className='socratic-card';
+      document.getElementById('btnNext').className='btn-next show';
+      return;
+    }
+
+    S.socrQCount++;
+
+    if(S.socrQCount > 3) {
+      document.getElementById('socrCard').className='socratic-card';
+      startRemediation(S.curQ);
+    } else {
+      renderSocratic(hint.question || `Let's think about this differently — what do you know about "${S.curQ.concept_term}"?`, S.socrQCount, S.curQ.concept_term);
+    }
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+async function startRemediation(q) {
+  try {
+    const res=await fetch(`${API}/quiz/remediation/start`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        concept_term:q.concept_term,
+        bloom_level:q.bloom_level,
+        original_question:q.question_text,
+        student_answer:S.curAns?(q.options[S.curAns]||'No answer'):'No answer',
+        correct_answer:(q.options[q.correct_answer]||'')+'. '+(q.explanation||''),
+        source_filename: S.uploadedFilename   // pass filename for video lookup
+      })
+    });
+    const data=await res.json();
+    S.remId=data.session_id;
+    const c=data.remediation;
+
+    // Check if video timestamp is available
+    const hasVideo = data.video_clip && data.video_clip.filename && S.ingestType === 'video';
+
+    let videoHTML = '';
+    if (hasVideo) {
+      const clip = data.video_clip;
+      videoHTML = `
+        <div class="rem-video-wrap">
+          <div class="rem-sec-lbl">📹 Watch How Your Teacher Explained This</div>
+          <div class="rem-video-badge">▶ From your lecture · ${formatTime(clip.start)} – ${formatTime(clip.end)}</div>
+          <video class="rem-video" controls autoplay>
+            <source src="${API}/ingest/video/${clip.filename}#t=${clip.start},${clip.end}" type="video/mp4">
+          </video>
+        </div>`;
+    }
+
+    document.getElementById('remContent').innerHTML=`
+      ${videoHTML}
+      <div class="rem-section"><div class="rem-sec-lbl">Concept Explanation</div><div class="rem-text">${c.simplified_explanation||'—'}</div></div>
+      <div class="rem-section"><div class="rem-sec-lbl">Key Points to Remember</div><ul class="rem-list">${(c.key_points||[]).map(p=>`<li>${p}</li>`).join('')}</ul></div>
+      <div class="rem-section"><div class="rem-sec-lbl">Analogy</div><div class="rem-text" style="border-color:#3b82f6">${c.analogy||'—'}</div></div>`;
+
+    document.getElementById('followupQ').textContent=data.followup_question||'—';
+    document.getElementById('remCard').className='rem-card show';
+  } catch(e){ toast('Remediation error: '+e.message,'err'); document.getElementById('btnNext').className='btn-next show'; }
+}
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+async function submitFollowup() {
+  if(!S.remId)return;
+  const r=document.getElementById('followupInput').value.trim();
+  if(!r){toast('Please enter a response','err');return;}
+  try {
+    const res=await fetch(`${API}/quiz/remediation/evaluate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:S.remId,student_response:r})});
+    const data=await res.json();
+    toast(data.result?.understood?'Concept understood ✓':'Keep reviewing this one',data.result?.understood?'ok':'info');
+    document.getElementById('remCard').className='rem-card';
+    document.getElementById('btnNext').className='btn-next show';
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+function nextQuestion() { S.qIdx++; if(S.qIdx>=S.questions.length)showResults(); else loadQuestion(); }
+
+function showResults() {
+  const total=S.results.length, pct=total>0?Math.round((S.cOk/total)*100):0;
+  document.getElementById('bigScore').textContent=pct+'%';
+  document.getElementById('rc-ok').textContent=S.cOk;
+  document.getElementById('rc-no').textContent=S.cNo;
+  document.getElementById('rc-tot').textContent=total;
+  const vs=['Keep studying 📚','Getting there 💪','Good work! 👍','Excellent! 🌟'];
+  document.getElementById('verdictTxt').textContent=vs[pct<40?0:pct<65?1:pct<85?2:3];
+  loadProgressData(); goTo('page-results');
+}
+
+function showProgress() { loadProgressData(); goTo('page-progress'); }
+
+async function bktUpdate(concept,bloom,isCorrect,difficulty) {
+  try { await fetch(`${API}/learner/update`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({learner_id:S.learnerId,concept_term:concept,bloom_level:bloom,is_correct:isCorrect,difficulty:difficulty||'medium'})}); } catch(e){}
+}
+
+async function loadProgressData() {
+  try {
+    const res=await fetch(`${API}/learner/summary/${S.learnerId}`);
+    if(!res.ok)return;
+    const data=await res.json(); const s=data.summary;
+    const pct=Math.round((s.overall_accuracy||0)*100);
+    document.getElementById('progressContent').innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;">
+        <div class="r-stat" style="background:#1a1917;border-color:#222;padding:16px;"><div class="v" style="color:#a5b4fc;font-size:28px;">${s.total_attempts}</div><div class="l">Attempts</div></div>
+        <div class="r-stat" style="background:#1a1917;border-color:#222;padding:16px;"><div class="v" style="color:#6ee7b7;font-size:28px;">${s.total_correct}</div><div class="l">Correct</div></div>
+        <div class="r-stat" style="background:#1a1917;border-color:#222;padding:16px;"><div class="v" style="color:#c4b5fd;font-size:28px;">${pct}%</div><div class="l">Accuracy</div></div>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">Concept Mastery</div>
+      ${(s.concept_details||[]).map(c=>{
+        const p=Math.round(c.p_knowledge*100),col=p>=80?'#6ee7b7':p>=50?'#fde047':'#fca5a5';
+        return `<div class="m-item"><div class="m-row"><div class="m-term">${c.mastery_reached?'✓ ':''}${c.term}</div><div class="m-pct" style="color:${col}">${p}%</div></div><div class="m-bar-bg"><div class="m-bar" style="width:${p}%;background:${col};"></div></div><div class="m-sub">${c.correct}/${c.attempts} correct · ${c.bloom_level}</div></div>`;
+      }).join('')}`;
+  } catch(e){}
+}
+
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+</script>
+</body>
+</html>
